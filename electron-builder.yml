@@ -1,0 +1,30 @@
+appId: com.pixelbazaar.pos
+productName: Pixel Bazaar POS
+copyright: Copyright © 2026 Pixel Bazaar POS
+directories:
+  output: dist-electron
+files:
+  - dist/**/*
+  - electron/main.cjs
+  - electron/preload.cjs
+  - package.json
+extraMetadata:
+  main: electron/main.cjs
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Pixel Bazaar POS
+  artifactName: Pixel-Bazaar-POS-Instalador-${version}.exe
+portable:
+  artifactName: Pixel-Bazaar-POS-Portable-${version}.exe

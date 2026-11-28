@@ -1,0 +1,6 @@
+{
+  "name": "Sistema de Ventas e Inventario (POS) local",
+  "description": "Sistema de Ventas e Inventario (POS) local con interfaz lúdica estilo simulador de gestión y soporte multimoneda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

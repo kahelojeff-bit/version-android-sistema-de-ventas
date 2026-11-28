@@ -1,0 +1,396 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="768"
+        x:Class="ProyectoPos.MainWindow"
+        Title="Pixel Bazaar POS - STEAM Edition"
+        Width="1024" Height="768"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F1115"
+        Foreground="#E2E8F0"
+        FontFamily="Inter,Segoe UI">
+
+    <Window.Styles>
+        <!-- Estilo general para botones lúdicos estilo videojuego -->
+        <Style Selector="Button.GameButton">
+            <Setter Property="Background" Value="#10B981" />
+            <Setter Property="Foreground" Value="#0F1115" />
+            <Setter Property="FontWeight" Value="Black" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.GameButton:pointerover">
+            <Setter Property="Background" Value="#34D399" />
+        </Style>
+        <Style Selector="Button.GameButton:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.95)" />
+        </Style>
+
+        <!-- Inputs oscuros -->
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#1A1D23"/>
+            <Setter Property="BorderBrush" Value="#475569"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <!-- 1. HEADER GENERAL DE LA TIENDA -->
+        <Border Grid.Row="0" Height="56" Background="#1A1D23" BorderBrush="#334155" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="*, Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0">
+                    <Border Width="32" Height="32" CornerRadius="4" Background="#10B981" Margin="0,0,10,0">
+                        <TextBlock Text="P" Classes="h1" Foreground="#0F1115" FontWeight="Black" FontStyle="Italic" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18"/>
+                    </Border>
+                    <TextBlock x:Name="TxtTituloTienda" Text="PIXEL BAZAAR" FontSize="18" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                    <Border CornerRadius="4" Background="#1E293B" Margin="10,0" Padding="6,2">
+                        <TextBlock Text="v1.0.4-STEAM" FontSize="10" FontFamily="Consolas" Foreground="#10B981" FontWeight="Bold"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0" Spacing="15">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="CAJA PRINCIPAL" FontSize="9" Foreground="#64748B" FontWeight="Bold" HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="TxtCajaGlobal" Text="S/ 0.00 | $ 0.00" FontSize="13" FontFamily="Consolas" Foreground="#34D399" FontWeight="Bold"/>
+                    </StackPanel>
+                    <Separator Width="1" Height="25" Background="#334155" VerticalAlignment="Center"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtUsuarioActivo" Text="Invitado" FontSize="12" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock x:Name="TxtRolUsuario" Text="Sin Sesión" FontSize="10" Foreground="#10B981" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 2. CONTENEDOR MULTIVISTA DINÁMICO (Vistas de Onboarding, Login, Ventas, Admin) -->
+        <Grid Grid.Row="1" x:Name="MainContentContainer">
+            
+            <!-- VISTA A: ONBOARDING (REGISTRO INICIAL) -->
+            <ScrollViewer x:Name="PanelOnboarding" IsVisible="False" VerticalScrollBarVisibility="Auto">
+                <Border MaxWidth="500" Background="#15181E" BorderBrush="#334155" BorderThickness="1" CornerRadius="12" Margin="20,40" Padding="30">
+                    <StackPanel Spacing="18">
+                        <TextBlock Text="¡BIENVENIDO A PIXEL BAZAAR!" FontSize="22" FontWeight="Black" Foreground="#10B981" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                        <TextBlock Text="Inicia tu aventura comercial configurando tu tienda en pocos clics." FontSize="13" Foreground="#94A3B8" TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center"/>
+                        
+                        <Separator Height="1" Background="#334155"/>
+                        
+                        <!-- Paso 1 -->
+                        <TextBlock Text="PASO 1: DATOS DE LA TIENDA" FontSize="12" FontWeight="Bold" Foreground="#64748B" Margin="0,5"/>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Nombre de la Tienda:" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtOnboardingTienda" Watermark="Ej. El Bazar del Píxel"/>
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Ruta Local del Logo (Opcional):" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtOnboardingLogo" Watermark="Ej. /assets/logo.png"/>
+                        </StackPanel>
+
+                        <!-- Paso 2 -->
+                        <TextBlock Text="PASO 2: CREAR CUENTA DE ADMINISTRADOR" FontSize="12" FontWeight="Bold" Foreground="#64748B" Margin="0,5"/>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Usuario Administrador:" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtOnboardingAdminUser" Watermark="Ej. admin"/>
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Contraseña del Administrador:" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtOnboardingAdminPass" PasswordChar="*" Watermark="Escribe tu clave"/>
+                        </StackPanel>
+
+                        <!-- Paso 3 -->
+                        <TextBlock Text="PASO 3: CARGA INICIAL DE PRUEBA" FontSize="12" FontWeight="Bold" Foreground="#64748B" Margin="0,5"/>
+                        <CheckBox x:Name="ChkCargarProductosPrueba" Content="Cargar 3 productos listos para vender (Oreo, Soda Field, Inca Kola)" IsChecked="True" Foreground="#CBD5E1"/>
+
+                        <Button Classes="GameButton" Content="COMPLETAR CONFIGURACIÓN Y EMPEZAR" Height="48" Margin="0,15,0,0" HorizontalAlignment="Stretch" Click="OnCompletarOnboardingClick"/>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+            <!-- VISTA B: LOGIN DE USUARIO -->
+            <Border x:Name="PanelLogin" IsVisible="False" Width="380" Height="420" Background="#15181E" BorderBrush="#334155" BorderThickness="1" CornerRadius="12" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="30">
+                <StackPanel Spacing="18">
+                    <Border Width="60" Height="60" CornerRadius="12" Background="#10B981" HorizontalAlignment="Center" Margin="0,0,0,10">
+                        <TextBlock Text="🔑" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="ACCESO AL SISTEMA" FontSize="20" FontWeight="Black" Foreground="White" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Introduce tus credenciales según tu rol asignado" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center"/>
+                    
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Usuario:" FontSize="12" Foreground="#94A3B8"/>
+                        <TextBox x:Name="TxtLoginUser" Watermark="Usuario"/>
+                    </StackPanel>
+                    
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Contraseña:" FontSize="12" Foreground="#94A3B8"/>
+                        <TextBox x:Name="TxtLoginPass" PasswordChar="*" Watermark="Contraseña"/>
+                    </StackPanel>
+
+                    <Button Classes="GameButton" Content="INICIAR SESIÓN" Height="42" Margin="0,10,0,0" HorizontalAlignment="Stretch" Click="OnLoginClick"/>
+                    <TextBlock x:Name="TxtLoginError" Foreground="#EF4444" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" IsVisible="False"/>
+                </StackPanel>
+            </Border>
+
+            <!-- VISTA C: VENTAS & INTERFAZ POS PRINCIPAL -->
+            <Grid x:Name="PanelVentas" IsVisible="False" ColumnDefinitions="*, 350" Margin="15">
+                <!-- COLUMNA IZQUIERDA: BÚSQUEDA Y SELECCIÓN -->
+                <Grid Grid.Column="0" RowDefinitions="Auto, *, Auto" Margin="0,0,15,0">
+                    <!-- Barra de búsqueda inteligente -->
+                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,12">
+                        <TextBox Grid.Column="0" x:Name="TxtBusqueda" Height="50" Watermark="Escanea código o busca por Nombre / Descripción..." FontSize="14" KeyUp="OnBusquedaKeyUp"/>
+                        <Button Grid.Column="1" Content="🔍" Width="50" Height="50" Margin="10,0,0,0" Background="#1E293B" Click="OnBuscarClick"/>
+                    </Grid>
+
+                    <!-- Tabla de productos encontrados -->
+                    <Border Grid.Row="1" Background="#15181E" BorderBrush="#334155" BorderThickness="1" CornerRadius="8">
+                        <Grid RowDefinitions="Auto, *">
+                            <Border Grid.Row="0" Background="#1A1D23" Height="36" CornerRadius="8,8,0,0" Padding="12,0">
+                                <Grid ColumnDefinitions="80, *, 100, 100, 80">
+                                    <TextBlock Grid.Column="0" Text="SKU" FontSize="11" FontWeight="Bold" Foreground="#64748B" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="PRODUCTO" FontSize="11" FontWeight="Bold" Foreground="#64748B" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="STOCK" FontSize="11" FontWeight="Bold" Foreground="#64748B" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                    <TextBlock Grid.Column="3" Text="PRECIO" FontSize="11" FontWeight="Bold" Foreground="#64748B" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Column="4" Text="ACCIÓN" FontSize="11" FontWeight="Bold" Foreground="#64748B" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+
+                            <ListBox Grid.Row="1" x:Name="LstProductosBusqueda" Background="Transparent" SelectionMode="Single">
+                                <!-- Elementos se inyectan dinámicamente -->
+                            </ListBox>
+                        </Grid>
+                    </Border>
+
+                    <!-- Barra inferior de acciones rápidas -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0" Spacing="10">
+                        <Button Content="📦 INVENTARIO (ADMIN)" Background="#1E293B" Foreground="White" Click="OnAbrirInventarioClick"/>
+                        <Button Content="📊 CONTROL DE CAJA / ARQUEO" Background="#1E293B" Foreground="White" Click="OnAbrirArqueoClick"/>
+                        <Button Content="💾 RESPALDO BASE DE DATOS (USB)" Background="#1E293B" Foreground="White" Click="OnRealizarRespaldoClick"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- COLUMNA DERECHA: CARRITO Y CIERRE COBRO (DOS PASOS) -->
+                <Border Grid.Column="1" Background="#1A1D23" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="15">
+                    <Grid RowDefinitions="Auto, *, Auto">
+                        <TextBlock Grid.Row="0" Text="CARRITO ACTUAL" FontSize="14" FontWeight="Black" Foreground="White" Margin="0,0,0,10"/>
+                        
+                        <!-- Lista de items del carrito -->
+                        <ScrollViewer Grid.Row="1">
+                            <StackPanel x:Name="PnlItemsCarrito" Spacing="8">
+                                <!-- Items de carrito inyectados por código -->
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Totales y Botón Cobrar (Paso 2) -->
+                        <StackPanel Grid.Row="2" Margin="0,15,0,0" Spacing="10">
+                            <Border Height="1" Background="#334155"/>
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Grid.Column="0" Text="TOTAL COMPRA" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" x:Name="TxtTotalCompra" Text="S/ 0.00" FontSize="24" FontWeight="Black" Foreground="#10B981" FontFamily="Consolas"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Grid.Column="0" Text="TOTAL USD" FontSize="11" Foreground="#64748B"/>
+                                <TextBlock Grid.Column="1" x:Name="TxtTotalCompraUSD" Text="$ 0.00" FontSize="14" Foreground="#94A3B8" FontFamily="Consolas"/>
+                            </Grid>
+
+                            <!-- BOTÓN COBRAR (Abre Diálogo/Panel de Cobro) -->
+                            <Button Classes="GameButton" Content="COBRAR (Paso 2)" Height="45" HorizontalAlignment="Stretch" Click="OnAbrirPasoCobroClick"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- VISTA D: DIÁLOGO DE COBRO (PASO 2) -->
+            <Border x:Name="PanelCobrarPasoDos" IsVisible="False" Width="450" VerticalAlignment="Center" HorizontalAlignment="Center" Background="#15181E" BorderBrush="#334155" BorderThickness="1" CornerRadius="12" Padding="25">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="PASO 2: CIERRE DE COBRO Y DOCUMENTACIÓN" FontSize="16" FontWeight="Black" Foreground="#10B981" HorizontalAlignment="Center"/>
+                    
+                    <Separator Height="1" Background="#334155"/>
+
+                    <!-- Boleta o Factura -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Tipo de Comprobante:" FontSize="12" Foreground="#94A3B8"/>
+                        <ComboBox x:Name="CboTipoComprobante" SelectedIndex="0" HorizontalAlignment="Stretch" SelectionChanged="OnTipoComprobanteChanged">
+                            <ComboBoxItem Content="Boleta"/>
+                            <ComboBoxItem Content="Factura"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Campos Condicionales de Factura -->
+                    <StackPanel x:Name="PnlFacturaCampos" Spacing="6" IsVisible="False">
+                        <TextBlock Text="RUC Emisor / Receptor (Obligatorio para Facturas):" FontSize="12" Foreground="#94A3B8"/>
+                        <TextBox x:Name="TxtRucComprobante" Watermark="Ingresa RUC de 11 dígitos"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Nombre del Cliente (Opcional / Requerido si es Fiado):" FontSize="12" Foreground="#94A3B8"/>
+                        <TextBox x:Name="TxtClienteComprobante" Watermark="Ej. Juan Pérez"/>
+                    </StackPanel>
+
+                    <!-- Método de pago -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Método de Pago:" FontSize="12" Foreground="#94A3B8"/>
+                        <ComboBox x:Name="CboMetodoPago" SelectedIndex="0" HorizontalAlignment="Stretch">
+                            <ComboBoxItem Content="Efectivo"/>
+                            <ComboBoxItem Content="Yape"/>
+                            <ComboBoxItem Content="Plin"/>
+                            <ComboBoxItem Content="Tarjeta"/>
+                            <ComboBoxItem Content="Fiado"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,15,0,0" Spacing="10" HorizontalAlignment="Right">
+                        <Button Content="VOLVER" Background="#1E293B" Width="100" Height="40" Click="OnCerrarCobroPasoDosClick"/>
+                        <Button Classes="GameButton" Content="COMPLETAR VENTA" Width="180" Height="40" Click="OnCompletarVentaFinalClick"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- VISTA E: PANEL DE INVENTARIO Y REPORTES DE ADMINISTRACIÓN -->
+            <Border x:Name="PanelInventarioAdmin" IsVisible="False" Margin="20" Background="#15181E" BorderBrush="#334155" BorderThickness="1" CornerRadius="12" Padding="20">
+                <Grid RowDefinitions="Auto, *, Auto">
+                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,15">
+                        <TextBlock Grid.Column="0" Text="PANEL DE CONTROL: GESTIÓN DE PRODUCTOS" FontSize="18" FontWeight="Black" Foreground="White" VerticalAlignment="Center"/>
+                        <Button Grid.Column="1" Content="VOLVER A VENTAS" Background="#1E293B" Click="OnVolverAVentasClick"/>
+                    </Grid>
+
+                    <!-- Formulario de Agregar / Editar e Inventario actual -->
+                    <Grid Grid.Row="1" ColumnDefinitions="300, *">
+                        <!-- Formulario de Registro -->
+                        <Border Grid.Column="0" Background="#1A1D23" CornerRadius="8" Padding="15" Margin="0,0,15,0">
+                            <ScrollViewer>
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="REGISTRO DE PRODUCTO" FontSize="12" FontWeight="Bold" Foreground="#10B981"/>
+                                    
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Nombre del Producto:" FontSize="11" Foreground="#94A3B8"/>
+                                        <TextBox x:Name="TxtInvNombre"/>
+                                    </StackPanel>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Descripción:" FontSize="11" Foreground="#94A3B8"/>
+                                        <TextBox x:Name="TxtInvDesc"/>
+                                    </StackPanel>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Código de Barras:" FontSize="11" Foreground="#94A3B8"/>
+                                        <TextBox x:Name="TxtInvCodigo"/>
+                                    </StackPanel>
+                                    <Grid ColumnDefinitions="*, *">
+                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,5,0">
+                                            <TextBlock Text="Stock:" FontSize="11" Foreground="#94A3B8"/>
+                                            <TextBox x:Name="TxtInvStock" Text="10"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="4" Margin="5,0,0,0">
+                                            <TextBlock Text="Stock Mínimo:" FontSize="11" Foreground="#94A3B8"/>
+                                            <TextBox x:Name="TxtInvMinStock" Text="2"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*, *">
+                                        <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,5,0">
+                                            <TextBlock Text="Precio Compra:" FontSize="11" Foreground="#94A3B8"/>
+                                            <TextBox x:Name="TxtInvCompra" Text="0.00"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="4" Margin="5,0,0,0">
+                                            <TextBlock Text="Precio Venta:" FontSize="11" Foreground="#94A3B8"/>
+                                            <TextBox x:Name="TxtInvVenta" Text="0.00"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Moneda Asignada:" FontSize="11" Foreground="#94A3B8"/>
+                                        <ComboBox x:Name="CboInvMoneda" SelectedIndex="0" HorizontalAlignment="Stretch">
+                                            <ComboBoxItem Content="PEN"/>
+                                            <ComboBoxItem Content="USD"/>
+                                        </ComboBox>
+                                    </StackPanel>
+
+                                    <Button Classes="GameButton" Content="GUARDAR PRODUCTO" HorizontalAlignment="Stretch" Margin="0,10,0,0" Click="OnGuardarProductoClick"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+
+                        <!-- Tabla completa de productos existentes con opción de Anulación/Control de Ventas -->
+                        <Grid Grid.Column="1" RowDefinitions="*, Auto">
+                            <Border Grid.Row="0" Background="#1A1D23" CornerRadius="8" Padding="15">
+                                <Grid RowDefinitions="Auto, *">
+                                    <TextBlock Grid.Row="0" Text="LISTADO COMPLETO DEL ALMACÉN" FontSize="12" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,10"/>
+                                    <ListBox Grid.Row="1" x:Name="LstInventarioTotal" Background="Transparent">
+                                        <!-- Productos del almacén inyectados -->
+                                    </ListBox>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- VISTA F: ARQUEO DE CAJA CONCILIADO INTERACTIVO -->
+            <Border x:Name="PanelArqueoInteractivos" IsVisible="False" Width="550" Background="#15181E" BorderBrush="#334155" BorderThickness="1" CornerRadius="12" Padding="25" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="CIERRE DIARIO Y ARQUEO CONCILIADO" FontSize="16" FontWeight="Black" Foreground="#10B981" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Ingresa el efectivo real contado físicamente en caja para conciliar con el sistema" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    
+                    <Separator Height="1" Background="#334155"/>
+
+                    <Grid ColumnDefinitions="*, *">
+                        <StackPanel Grid.Column="0" Spacing="6" Margin="0,0,10,0">
+                            <TextBlock Text="Efectivo en Soles (PEN):" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtArqueoEfectivoPEN" Text="0.00"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6" Margin="10,0,0,0">
+                            <TextBlock Text="Efectivo en Dólares (USD):" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtArqueoEfectivoUSD" Text="0.00"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Classes="GameButton" Content="CALCULAR Y CONCILIAR" Height="40" HorizontalAlignment="Stretch" Click="OnConciliarArqueoClick"/>
+
+                    <!-- Panel de Resultados del Arqueo (Semáforo Verde/Rojo) -->
+                    <Border x:Name="PnlResultadosArqueo" IsVisible="False" CornerRadius="8" Padding="15" BorderThickness="1">
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Name="TxtResultadoStatus" FontSize="16" FontWeight="Black" HorizontalAlignment="Center"/>
+                            <Grid ColumnDefinitions="*, *">
+                                <StackPanel Grid.Column="0" Spacing="4">
+                                    <TextBlock Text="Diferencia Soles (PEN):" FontSize="11" Foreground="#94A3B8"/>
+                                    <TextBlock x:Name="TxtResultadoDiffPEN" FontSize="14" FontWeight="Bold"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Spacing="4">
+                                    <TextBlock Text="Diferencia Dólares (USD):" FontSize="11" Foreground="#94A3B8"/>
+                                    <TextBlock x:Name="TxtResultadoDiffUSD" FontSize="14" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Grid>
+                            <Separator Height="1" Background="#334155" Margin="0,5"/>
+                            <TextBlock Text="DESGLOSE DEL SISTEMA:" FontSize="10" FontWeight="Bold" Foreground="#64748B"/>
+                            <TextBlock x:Name="TxtDesgloseSistema" FontSize="11" FontFamily="Consolas" Foreground="#CBD5E1"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                        <Button Content="VOLVER A VENTAS" Background="#1E293B" Click="OnVolverAVentasArqueoClick"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- 3. FOOTER GENERAL DE INFORMACIÓN -->
+        <Border Grid.Row="2" Height="36" Background="#1A1D23" BorderBrush="#334155" BorderThickness="0,1,0,0">
+            <Grid ColumnDefinitions="*, Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0" Spacing="20">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <Ellipse Width="8" Height="8" Fill="#10B981" VerticalAlignment="Center"/>
+                        <TextBlock Text="SISTEMA ACTIVO:" FontSize="10" Foreground="#64748B" VerticalAlignment="Center"/>
+                        <TextBlock Text="CONECTADO" FontSize="10" Foreground="#10B981" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock Text="STEAM DECK:" FontSize="10" Foreground="#64748B" VerticalAlignment="Center"/>
+                        <TextBlock Text="NATIVO / CONTROLADOR OK" FontSize="10" Foreground="#64748B" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="2026-07-08 | 14:00 PM" FontSize="11" FontFamily="Consolas" Foreground="#64748B" VerticalAlignment="Center" Margin="15,0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
