@@ -1,9 +1,12 @@
-name: Generar APK Android
+name: Generar APK Instalable (Release)
 
 on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-apk:
@@ -35,15 +38,33 @@ jobs:
           bunx cap add android
           bunx cap sync android
 
-      - name: Compilar APK Debug
+      - name: Compilar APK Release (sin firmar)
         run: |
           cd android
           chmod +x ./gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
-      - name: Subir APK generado
-        uses: actions/upload-artifact@v4
+      - name: Firmar APK para instalación en celular
+        id: sign_app
+        uses: r0adkll/sign-android-release@v1
         with:
-          name: pos-android-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          releaseDirectory: android/app/build/outputs/apk/release
+          signingKeyBase64: ${{ secrets.SIGNING_KEY }}
+          alias: androiddebugkey
+          keyStorePassword: android
+          keyPassword: android
+        continue-on-error: true
 
+      - name: Generar llave temporal y firmar APK (si no hay secreto)
+        if: steps.sign_app.outcome == 'failure'
+        run: |
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/zipalign -v -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out pos-instalable.apk app-aligned.apk
+
+      - name: Publicar APK directo en GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Versión Android v1.0.${{ github.run_number }}
+          files: pos-instalable.apk
