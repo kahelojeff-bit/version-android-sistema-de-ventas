@@ -1,4 +1,4 @@
-name: Generar APK Android (Capacitor)
+name: Generar APK Android
 
 on:
   push:
@@ -13,10 +13,8 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+      - name: Configurar Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Configurar Java (JDK 17)
         uses: actions/setup-java@v4
@@ -24,17 +22,17 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Instalar dependencias del proyecto
-        run: npm install
+      - name: Instalar dependencias
+        run: bun install
 
-      - name: Compilar aplicación web (Vite)
-        run: npm run build
+      - name: Compilar aplicación web
+        run: bun run build
 
-      - name: Instalar y crear plataforma Android con Capacitor
+      - name: Crear plataforma Android con Capacitor
         run: |
-          npm install @capacitor/android
-          npx cap add android
-          npx cap sync android
+          bun add @capacitor/android
+          bunx cap add android
+          bunx cap sync android
 
       - name: Compilar APK Debug
         run: |
@@ -47,3 +45,4 @@ jobs:
         with:
           name: pos-android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
